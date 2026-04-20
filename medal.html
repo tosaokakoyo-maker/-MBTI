@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>メダルゲーム性格診断</title>
+</head>
+<body>
+
+<h1>メダルゲーム性格診断</h1>
+
+<form id="quiz">
+
+<!-- 効率↔娯楽 -->
+<p>1. メダルと向き合う時あなたが1番大事にしているのはどちら？</p>
+<input type="radio" name="q1" value="P"> ｢今の時間の楽しさ｣やフィーリング<br>
+<input type="radio" name="q1" value="F"> ｢どんな未来のメダル枚数を築けるか｣<br>
+
+<p>2. あなたはどちらのタイプですか？</p>
+<input type="radio" name="q2" value="P"> ｢この台が好き｣という感情が全て<br>
+<input type="radio" name="q2" value="F"> 理想の台をしっかり考えて探したい<br>
+
+<p>3. たとえ｢今はすごく好き｣でも将来が見えない台だったら？</p>
+<input type="radio" name="q3" value="P"> 今の好きを大事にして続ける<br>
+<input type="radio" name="q3" value="F"> 将来が見えないなら台を変える<br>
+
+<!-- 協力↔単独 -->
+<p>4. 近くに友達がプレイしている台があったらどうする？</p>
+<input type="radio" name="q4" value="L"> 自分の台に集中する<br>
+<input type="radio" name="q4" value="C"> 一緒にやりたくなる<br>
+
+<p>5. 「ソーナンスが転んだにゃ」を一人でやるのが好きだ。</p>
+<input type="radio" name="q5" value="L"> はい<br>
+<input type="radio" name="q5" value="C"> いいえ<br>
+
+<p>6. どちらかといえば？</p>
+<input type="radio" name="q6" value="L"> 一人で黙々とプレイ<br>
+<input type="radio" name="q6" value="C"> 話しながらプレイ<br>
+
+<!-- 期待↔現実 -->
+<p>7. メダルが離れることを想像すると強く不安を感じる</p>
+<input type="radio" name="q7" value="R"> はい<br>
+<input type="radio" name="q7" value="E"> いいえ<br>
+
+<p>8. どちらかといえば？</p>
+<input type="radio" name="q8" value="R"> 徐々に増やす<br>
+<input type="radio" name="q8" value="E"> 一気に増やす<br>
+
+<p>9. 赤字があると必ず賭ける</p>
+<input type="radio" name="q9" value="E"> はい<br>
+<input type="radio" name="q9" value="R"> いいえ<br>
+
+<!-- 継続↔移動 -->
+<p>10. 100回外れても当たるまで続ける</p>
+<input type="radio" name="q10" value="G"> はい<br>
+<input type="radio" name="q10" value="M"> いいえ<br>
+
+<p>11. 当たらないのは？</p>
+<input type="radio" name="q11" value="G"> 内部のせい<br>
+<input type="radio" name="q11" value="M"> 自分の実力不足<br>
+
+<p>12. ウルトラ石4つ残したままでは帰れない</p>
+<input type="radio" name="q12" value="G"> はい<br>
+<input type="radio" name="q12" value="M"> いいえ<br>
+
+<br>
+<button type="button" onclick="result()">結果を見る</button>
+
+</form>
+
+<h2 id="output"></h2>
+
+<script>
+function result(){
+  let counts = {E:0,R:0,F:0,P:0,C:0,L:0,G:0,M:0};
+
+  for(let i=1;i<=12;i++){
+    let radios = document.getElementsByName("q"+i);
+    for(let r of radios){
+      if(r.checked){
+        counts[r.value]++;
+      }
+    }
+  }
+
+  let type =
+    (counts.E > counts.R ? "E" : "R") +
+    (counts.F > counts.P ? "F" : "P") +
+    (counts.C > counts.L ? "C" : "L") +
+    (counts.G > counts.M ? "G" : "M");
+
+  let names = {
+    "EFCG":"男よしなが",
+    "EFCM":"永遠のメダ友",
+    "EFLG":"限界ギャンブラー",
+    "EFLM":"夢追いロマンチスト",
+    "EPCG":"ラッキークローバー",
+    "EPCM":"キラキラ小学生",
+    "EPLG":"孤高の海物語",
+    "EPLM":"一本釣りのマサル",
+    "RFCG":"開凸イノシシ",
+    "RFCM":"メガネ働きアリ",
+    "RFLG":"サクラサクキッズ",
+    "RFLM":"メダル侍",
+    "RPCG":"期待のルーキー",
+    "RPCM":"ちゃっかりビギナー",
+    "RPLG":"メダルマダム",
+    "RPLM":"ぷかぷかクラゲ"
+  };
+
+  document.getElementById("output").innerText =
+    "あなたのタイプは " + type + "：" + names[type];
+}
+</script>
+
+</body>
+</html>
